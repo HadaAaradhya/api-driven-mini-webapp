@@ -24,6 +24,7 @@ code {
   max-width: 1200px;
   margin: 0 auto;
   padding: 20px;
+  overflow-x: hidden;
 }
 
 .card {
@@ -33,6 +34,8 @@ code {
   padding: 24px;
   margin-bottom: 20px;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
+  max-width: 100%;
+  overflow: hidden;
 }
 
 .card:hover {
@@ -115,6 +118,8 @@ code {
 
 .grid-2 {
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  max-width: 100%;
+  overflow-x: hidden;
 }
 
 .grid-3 {
@@ -127,6 +132,18 @@ code {
 
 .flex-col {
   flex-direction: column;
+}
+
+.flex-1 {
+  flex: 1;
+}
+
+.flex-shrink-0 {
+  flex-shrink: 0;
+}
+
+.min-w-0 {
+  min-width: 0;
 }
 
 .items-center {
@@ -302,4 +319,18 @@ code {
   .gap-4 {
     gap: 12px;
   }
+}
+
+/* Repository card specific styles */
+.repo-card {
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.repo-card h3 {
+  word-break: break-word;
+}
+
+.repo-card p {
+  word-break: break-word;
 }

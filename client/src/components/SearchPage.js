@@ -127,52 +127,52 @@ const SearchPage = () => {
             <div className="grid grid-2">
               {results.map((repo) => (
                 <div key={repo.id} className="card repo-card">
-                  <div className="flex justify-between items-start mb-4">
-                    <div>
-                      <h3 className="font-bold text-lg mb-2">
-                        <a 
-                          href={repo.html_url} 
-                          target="_blank" 
-                          rel="noopener noreferrer"
-                          className="text-primary hover:underline"
-                        >
-                          {repo.full_name}
-                        </a>
-                      </h3>
-                      <p className="text-muted text-sm mb-2">
-                        {repo.description || 'No description available'}
-                      </p>
-                    </div>
-                    <a 
-                      href={repo.html_url} 
-                      target="_blank" 
-                      rel="noopener noreferrer"
-                      className="btn btn-secondary"
-                    >
-                      <ExternalLink size={16} />
-                      View
-                    </a>
-                  </div>
+                                 <div className="flex justify-between items-start mb-4 gap-4">
+                 <div className="flex-1 min-w-0">
+                   <h3 className="font-bold text-lg mb-2">
+                     <a 
+                       href={repo.html_url} 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       className="text-primary hover:underline"
+                     >
+                       {repo.full_name}
+                     </a>
+                   </h3>
+                   <p className="text-muted text-sm mb-2">
+                     {repo.description || 'No description available'}
+                   </p>
+                 </div>
+                 <a 
+                   href={repo.html_url} 
+                   target="_blank" 
+                   rel="noopener noreferrer"
+                   className="btn btn-secondary flex-shrink-0"
+                 >
+                   <ExternalLink size={16} />
+                   View
+                 </a>
+               </div>
 
-                  <div className="flex flex-wrap gap-4 text-sm text-muted">
-                    <div className="flex items-center gap-1">
-                      <Star size={16} />
-                      <span>{formatNumber(repo.stargazers_count)}</span>
-                    </div>
-                    <div className="flex items-center gap-1">
-                      <GitBranch size={16} />
-                      <span>{formatNumber(repo.forks_count)}</span>
-                    </div>
-                    {repo.language && (
-                      <span className="badge badge-primary">
-                        {repo.language}
-                      </span>
-                    )}
-                    <div className="flex items-center gap-1">
-                      <Calendar size={16} />
-                      <span>Updated {formatDate(repo.updated_at)}</span>
-                    </div>
-                  </div>
+                                     <div className="flex flex-wrap gap-2 text-sm text-muted">
+                     <div className="flex items-center gap-1">
+                       <Star size={16} />
+                       <span>{formatNumber(repo.stargazers_count)}</span>
+                     </div>
+                     <div className="flex items-center gap-1">
+                       <GitBranch size={16} />
+                       <span>{formatNumber(repo.forks_count)}</span>
+                     </div>
+                     {repo.language && (
+                       <span className="badge badge-primary">
+                         {repo.language}
+                       </span>
+                     )}
+                     <div className="flex items-center gap-1">
+                       <Calendar size={16} />
+                       <span>Updated {formatDate(repo.updated_at)}</span>
+                     </div>
+                   </div>
 
                   <div className="mt-4 pt-4 border-t border-gray-200">
                     <div className="flex items-center gap-2 text-sm">
